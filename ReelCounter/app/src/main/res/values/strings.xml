@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReelCounter</string>
+    <string name="accessibility_description">Counts vertical reel swipes in Instagram and YouTube and detects when those apps are in the foreground. Nothing leaves your device.</string>
+</resources>
