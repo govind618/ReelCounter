@@ -11,24 +11,34 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug
+      - name: Locate project and build Debug APK
+        run: |
+          if [ -f "settings.gradle.kts" ] && [ -d "app" ]; then
+            PROJECT_DIR="."
+          elif [ -f "ReelCounter/settings.gradle.kts" ] && [ -d "ReelCounter/app" ]; then
+            PROJECT_DIR="ReelCounter"
+          else
+            echo "ERROR: Could not find both settings.gradle.kts and the app/ folder."
+            echo "Current repository contents:"
+            ls -la
+            exit 1
+          fi
+          cd "$PROJECT_DIR"
+          gradle assembleDebug --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: ReelCounter-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
